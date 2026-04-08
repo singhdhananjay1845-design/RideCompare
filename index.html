@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RideCompare - Unified Taxi Booking Comparison</title>
+    <meta name="description" content="Compare fares, arrival times, and availability for Uber, Ola, Rapido, and Bharat Taxi in one place.">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-glow"></div>
+    
+    <header>
+        <nav>
+            <div class="logo">Ride<span>Compare</span></div>
+            <div class="nav-links">
+                <a href="#compare" class="nav-item">Compare</a>
+                <a href="#features" class="nav-item">How it Works</a>
+                <button class="btn-primary-sm">Login</button>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Find the fastest & cheapest ride <br><span>in seconds.</span></h1>
+                <p>One search. All major booking apps compared. Stop switching apps.</p>
+            </div>
+
+            <div class="search-container">
+                <div class="search-input-group">
+                    <div class="input-item" id="pickup-container">
+                        <label for="pickup">Pickup Location</label>
+                        <div class="input-wrapper">
+                            <span class="icon">📍</span>
+                            <input type="text" id="pickup" placeholder="Enter pickup location..." value="Indiranagar, Bangalore" autocomplete="off">
+                        </div>
+                        <div id="pickup-suggestions" class="suggestions-dropdown hidden"></div>
+                    </div>
+                    <div class="input-divider"></div>
+                    <div class="input-item" id="dropoff-container">
+                        <label for="dropoff">Drop Location</label>
+                        <div class="input-wrapper">
+                            <span class="icon">🏁</span>
+                            <input type="text" id="dropoff" placeholder="Enter drop-off destination..." value="Whitefield, Bangalore" autocomplete="off">
+                        </div>
+                        <div id="dropoff-suggestions" class="suggestions-dropdown hidden"></div>
+                    </div>
+                </div>
+                
+                <div class="category-selector">
+                    <button class="cat-btn active" data-type="bike">
+                        <span class="cat-icon">🏍️</span>
+                        <span>Bike</span>
+                    </button>
+                    <button class="cat-btn" data-type="auto">
+                        <span class="cat-icon">🛺</span>
+                        <span>Auto</span>
+                    </button>
+                    <button class="cat-btn" data-type="cab">
+                        <span class="cat-icon">🚗</span>
+                        <span>Cab</span>
+                    </button>
+                </div>
+
+                <button id="search-btn" class="btn-glow">Find Best Fare</button>
+            </div>
+        </section>
+
+        <section id="compare" class="results-section hidden">
+            <div class="section-header">
+                <h2>Live Comparison</h2>
+                <div class="live-indicator">
+                    <span class="dot"></span>
+                    Live Rates
+                </div>
+            </div>
+
+            <div class="comparison-grid" id="comparison-grid">
+                <!-- Cards will be injected by JS -->
+                <div class="loading-state">
+                    <div class="spinner"></div>
+                    <p>Fetching latest fares from providers...</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="features" class="features">
+            <div class="feature-card">
+                <div class="f-icon">⚡</div>
+                <h3>Real-time Tracking</h3>
+                <p>Live status updates for all nearby drivers across platforms.</p>
+            </div>
+            <div class="feature-card">
+                <div class="f-icon">💰</div>
+                <h3>Best Price Guarantee</h3>
+                <p>Never overpay for a ride again. We find the lowest fare.</p>
+            </div>
+            <div class="feature-card">
+                <div class="f-icon">🛡️</div>
+                <h3>Unified Booking</h3>
+                <p>Direct integration with Rapido, Ola, Uber and more.</p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 RideCompare. All rights reserved.</p>
+    </footer>
+
+    <script src="app.js"></script>
+</body>
+</html>
