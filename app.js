@@ -7,7 +7,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const dropoffInput = document.getElementById('dropoff');
     const pickupSuggestions = document.getElementById('pickup-suggestions');
     const dropoffSuggestions = document.getElementById('dropoff-suggestions');
-    
+
     let currentCategory = 'bike';
 
     // Mock Location Data
@@ -28,14 +28,14 @@ document.addEventListener('DOMContentLoaded', () => {
     const showSuggestions = (input, dropdown) => {
         const val = input.value.toLowerCase();
         dropdown.innerHTML = '';
-        
+
         if (!val) {
             dropdown.classList.add('hidden');
             return;
         }
 
         const filtered = popularPlaces.filter(p => p.toLowerCase().includes(val));
-        
+
         if (filtered.length > 0) {
             filtered.forEach(place => {
                 const item = document.createElement('div');
@@ -90,7 +90,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         compareSection.classList.remove('hidden');
         window.scrollTo({ top: compareSection.offsetTop - 100, behavior: 'smooth' });
-        
+
         comparisonGrid.innerHTML = `
             <div class="loading-state">
                 <div class="spinner"></div>
@@ -106,7 +106,7 @@ document.addEventListener('DOMContentLoaded', () => {
         if (confirmBooking) {
             console.log(`Redirecting to ${name}...`);
             // In a real app, this would be: window.location.href = deepLink;
-            alert(`Redirecting to ${name} app...\nBooking ID: RC-${Math.floor(Math.random()*10000)}\nFare Fixed at: ₹${fare}`);
+            alert(`Redirecting to ${name} app...\nBooking ID: RC-${Math.floor(Math.random() * 10000)}\nFare Fixed at: ₹${fare}`);
         }
     };
 
@@ -171,7 +171,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const heroContent = document.querySelector('.hero-content');
     heroContent.style.opacity = '0';
     heroContent.style.transform = 'translateY(30px)';
-    
+
     setTimeout(() => {
         heroContent.style.transition = 'all 1s cubic-bezier(0.23, 1, 0.32, 1)';
         heroContent.style.opacity = '1';
